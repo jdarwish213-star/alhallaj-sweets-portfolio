@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+
+
+@theme {
+  --color-gold: #d4af37;
+  --color-gold-light: #f1d97a;
+  --color-dark: #0d0a08;
+  --font-serif: 'Fraunces', serif;
+  --font-sans: 'Nunito', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #0d0a08;
+  font-family: 'Nunito', sans-serif;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fade-up 0.9s ease-out forwards;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f7e08a 0%, #d4af37 45%, #a67c00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #f7e08a 0%, #d4af37 50%, #b8860b 100%);
+}
+.font-soft {
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+
+.sprinkles {
+  background-image:
+    radial-gradient(circle at 12% 22%, rgba(241, 217, 122, 0.35) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 78% 14%, rgba(255, 255, 255, 0.25) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 34% 72%, rgba(241, 217, 122, 0.3) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 88% 64%, rgba(255, 255, 255, 0.22) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 56% 40%, rgba(241, 217, 122, 0.25) 0 1px, transparent 1.5px);
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.big-word {
+  background: linear-gradient(
+    100deg,
+    rgba(166, 124, 0, 0.35) 0%,
+    rgba(212, 175, 55, 0.55) 35%,
+    rgba(255, 244, 190, 0.9) 50%,
+    rgba(212, 175, 55, 0.55) 65%,
+    rgba(166, 124, 0, 0.35) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.25));
+}

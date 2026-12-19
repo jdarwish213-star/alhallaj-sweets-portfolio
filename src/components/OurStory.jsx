@@ -1,9 +1,11 @@
 import { useRef } from "react";
 import ourstoryVideo from "../assets/ourstory.mp4";
+import { useLanguage } from "../language/LanguageContext";
 
 const TRIM_END_SECONDS = 6.5;
 
 export default function OurStory() {
+  const { t, tr } = useLanguage();
   const videoRef = useRef(null);
 
   const handleTimeUpdate = () => {
@@ -26,7 +28,7 @@ export default function OurStory() {
     <section
       id="story"
       aria-labelledby="our-story-heading"
-      className="relative z-10 isolate overflow-hidden bg-[#120b07] text-white lg:h-[70vh]"
+      className="relative z-10 isolate overflow-hidden bg-gradient-to-b from-[#f6e5b5] via-[#eed48c] to-[#e4c36d] text-[#4d380c] lg:h-[70vh]"
     >
       <style>{`
         .alhallaj-story-video-fade {
@@ -39,11 +41,11 @@ export default function OurStory() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-10 bg-gradient-to-b from-[#120b07] to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-10 bg-gradient-to-b from-[#f6e5b5] to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-[#120b07] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-[#e4c36d] to-transparent"
       />
 
       <div
@@ -51,49 +53,47 @@ export default function OurStory() {
         className="flex h-full w-full flex-col items-stretch lg:flex-row"
       >
         <div className="min-w-0 flex-1">
-          <div className="relative flex h-full flex-col justify-center overflow-hidden rounded-none border-y border-gold/35 bg-gradient-to-br from-[#352214] via-[#21140b] to-[#120b07] px-6 py-5 shadow-2xl shadow-black/60 sm:px-8 lg:py-6 lg:pl-12 lg:pr-6">
+          <div className="relative flex h-full flex-col justify-center overflow-hidden rounded-none border-y border-white/60 bg-gradient-to-br from-white/85 via-[#fff9e6]/80 to-[#f5e1a8]/80 px-6 py-5 shadow-xl shadow-[#9e7b24]/15 backdrop-blur-sm sm:px-8 lg:py-6 lg:pl-12 lg:pr-6">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-gold/15 blur-2xl"
+              className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/40 blur-2xl"
             />
 
             <div className="relative">
               <div className="mb-2 flex items-center gap-2.5">
-                <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
-                <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-gold-gradient sm:text-xs">
-                  Our Story of Success
+                <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#8a6a1f]" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#7a5c17] sm:text-xs">
+                  {t(tr.story.eyebrow.en, tr.story.eyebrow.ar)}
                 </p>
-                <span className="h-px w-8 bg-gold/35" />
+                <span className="h-px w-8 bg-[#8a6a1f]/40" />
               </div>
 
               <h2
                 id="our-story-heading"
-                className="font-serif text-2xl font-bold font-soft leading-tight text-white sm:text-3xl lg:text-4xl"
+                className="font-serif text-2xl font-bold font-soft leading-tight text-[#4d380c] sm:text-3xl lg:text-4xl"
               >
-                Crafting{" "}
-                <span className="italic text-gold-gradient">Sweetness</span>{" "}
-                Together
+                {t(tr.story.headingPrefix.en, tr.story.headingPrefix.ar)}{" "}
+                <span className="italic text-[#7a5c17]">
+                  {t(tr.story.headingAccent.en, tr.story.headingAccent.ar)}
+                </span>{" "}
+                {t(tr.story.headingSuffix.en, tr.story.headingSuffix.ar)}
               </h2>
 
-              <p className="mt-2.5 line-clamp-4 text-xs leading-relaxed text-white/75 sm:text-sm">
-                Through the shared dedication and teamwork of everyone here, we
-                craft delicious sweets that win people&apos;s hearts and
-                deliver an unforgettable taste—this is our story of success.
-                Every piece is made to turn moments with loved ones into lasting
-                memories.
+              <p className="mt-2.5 line-clamp-4 text-xs leading-relaxed text-[#5c4614] sm:text-sm">
+                {t(tr.story.body.en, tr.story.body.ar)}
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-gold/20 pt-3.5">
+              <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-[#8a6a1f]/20 pt-3.5">
                 <a
                   href="#visit-store"
-                  className="bg-gold-gradient inline-flex items-center justify-center rounded-full px-6 py-2 text-xs font-bold uppercase tracking-[0.2em] text-black shadow-md shadow-black/45 transition-all duration-300 hover:brightness-110"
+                  className="bg-gold-gradient inline-flex items-center justify-center rounded-full px-6 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-md shadow-[#8a6a1f]/20 transition-all duration-300 hover:brightness-105"
                 >
-                  Visit Our Store
+                  {t(tr.story.cta.en, tr.story.cta.ar)}
                 </a>
 
-                <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-gold-light/80">
-                  <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
-                  Sweida · Syria
+                <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#7a5c17]">
+                  <span className="h-1.5 w-1.5 rotate-45 bg-[#8a6a1f]" />
+                  {t(tr.story.location.en, tr.story.location.ar)}
                 </span>
               </div>
             </div>

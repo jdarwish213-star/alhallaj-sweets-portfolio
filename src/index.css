@@ -78,3 +78,17 @@ body {
   animation: shimmer 6s linear infinite;
   filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.25));
 }
+
+/* الخط العربي الاحترافي عند تحويل الموقع إلى العربية */
+html[lang="ar"] body {
+  font-family: "Cairo", "Tajawal", sans-serif;
+}
+
+/* خط فخم للعناوين والخط العريض عند اللغة العربية */
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] .font-serif,
+html[lang="ar"] .font-soft {
+  font-family: "Amiri", "Cairo", serif;
+}

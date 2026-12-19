@@ -20,6 +20,8 @@ export default function Showcase() {
     const wrap = wrapRef.current;
     if (!wrap) return;
 
+    const isMobileView = () => window.innerWidth < 768;
+
     const transitionStyle = `transform ${DURATION}s cubic-bezier(0.22, 1, 0.36, 1), height ${DURATION}s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease`;
 
     const computeRightStack = (remainingIndices, currentScrollY) => {
@@ -41,7 +43,10 @@ export default function Showcase() {
         remainingIndices.length * RIGHT_THUMB_SIZE +
         Math.max(0, remainingIndices.length - 1) * RIGHT_GAP;
 
-      const availableHeight = Math.max(RIGHT_THUMB_SIZE, viewportBottomInWrap - viewportTopInWrap);
+      const availableHeight = Math.max(
+        RIGHT_THUMB_SIZE,
+        viewportBottomInWrap - viewportTopInWrap
+      );
       const startY =
         viewportTopInWrap + Math.max(0, (availableHeight - totalStackHeight) / 2);
 
@@ -79,6 +84,8 @@ export default function Showcase() {
     };
 
     const applyPositions = (animate = true) => {
+      if (isMobileView()) return;
+
       const scrollY = window.scrollY || window.pageYOffset || 0;
       const remaining = groups
         .map((_, idx) => idx)
@@ -112,6 +119,8 @@ export default function Showcase() {
     };
 
     const updateStatesFromScroll = (animate = true) => {
+      if (isMobileView()) return;
+
       const collectionEl = wrap.querySelector("#collection");
       if (!collectionEl) return;
 
@@ -142,10 +151,15 @@ export default function Showcase() {
     };
 
     const handleScroll = () => {
+      if (isMobileView()) return;
       updateStatesFromScroll(true);
     };
 
     const handleResizeOrRemeasure = () => {
+      if (isMobileView()) {
+        setReady(true);
+        return;
+      }
       measure();
       updateStatesFromScroll(false);
       setReady(true);
@@ -168,11 +182,11 @@ export default function Showcase() {
   }, []);
 
   return (
-    <div ref={wrapRef} className="relative isolate bg-dark">
+    <div ref={wrapRef} dir="ltr" className="relative isolate bg-white">
       <Categories />
       <Products />
 
-      <div className="pointer-events-none absolute inset-0 z-30">
+      <div className="pointer-events-none absolute inset-0 z-30 hidden md:block">
         {groups.map((g, i) => (
           <img
             key={g.id}
@@ -180,7 +194,7 @@ export default function Showcase() {
             src={g.image}
             alt=""
             style={{ opacity: ready ? 1 : 0 }}
-            className="absolute left-0 top-0 w-auto max-w-none object-contain drop-shadow-[0_16px_16px_rgba(0,0,0,0.55)] will-change-transform"
+            className="absolute left-0 top-0 w-auto max-w-none object-contain drop-shadow-[0_16px_16px_rgba(0,0,0,0.35)] will-change-transform"
           />
         ))}
       </div>

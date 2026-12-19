@@ -1,36 +1,21 @@
-const TESTIMONIALS = [
-  {
-    name: "Nour Al-Mansoor",
-    role: "Family Gathering",
-    rating: "5.0 ★",
-    badge: "Verified Tray",
-    quote:
-      "The baklava arrived crisp and fragrant, and the pistachio balance felt genuinely handcrafted. Everyone at the table asked where it was from.",
-  },
-  {
-    name: "Tariq Haddad",
-    role: "Gift Box Order",
-    rating: "5.0 ★",
-    badge: "Verified Gift",
-    quote:
-      "Clean presentation, rich flavors without being overly heavy, and reliable timing. Ideal when you want a gift box that looks special.",
-  },
-  {
-    name: "Lina Kassis",
-    role: "Event Hosting",
-    rating: "5.0 ★",
-    badge: "Verified Event",
-    quote:
-      "From assorted trays to patisserie bites, every piece tasted fresh and well-balanced. It immediately became our go-to for hosting.",
-  },
-];
+import { useLanguage } from "../language/LanguageContext";
 
 export default function Testimonials() {
+  const { t, tr } = useLanguage();
+
+  const testimonialsList = tr.testimonials.items.map((item) => ({
+    name: t(item.name.en, item.name.ar),
+    role: t(item.role.en, item.role.ar),
+    rating: t(item.rating.en, item.rating.ar),
+    badge: t(item.badge.en, item.badge.ar),
+    quote: t(item.quote.en, item.quote.ar),
+  }));
+
   return (
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="relative isolate overflow-x-clip px-3 py-12 sm:px-8 lg:py-16"
+      className="relative isolate overflow-x-clip bg-white px-3 py-12 text-[#5c4614] sm:px-8 lg:py-16"
     >
       <style>{`
         .alhallaj-ticket-card {
@@ -57,20 +42,16 @@ export default function Testimonials() {
           user-select: none;
           overflow: hidden;
 
-          filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.25))
-            drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35))
-            drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45))
-            drop-shadow(0 36px 45px rgba(212, 175, 55, 0.16));
+          filter: drop-shadow(0 4px 10px rgba(180, 145, 50, 0.14))
+            drop-shadow(0 18px 28px rgba(180, 145, 50, 0.18));
           animation: alhallaj-ticket-hover 3s ease infinite;
           will-change: transform, filter;
         }
 
         @keyframes alhallaj-ticket-hover {
           50% {
-            filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.2))
-              drop-shadow(0 10px 14px rgba(0, 0, 0, 0.28))
-              drop-shadow(0 26px 32px rgba(0, 0, 0, 0.35))
-              drop-shadow(0 50px 55px rgba(212, 175, 55, 0.24));
+            filter: drop-shadow(0 8px 14px rgba(180, 145, 50, 0.18))
+              drop-shadow(0 26px 36px rgba(212, 175, 55, 0.24));
             transform: translateY(-7px) scale(1.02);
           }
         }
@@ -83,7 +64,7 @@ export default function Testimonials() {
           position: absolute;
           inset: 0;
           border-radius: inherit;
-          background-color: #2b1b0e;
+          background-color: #fdfbf5;
           filter: url(#alhallaj-bump);
           mask:
             radial-gradient(
@@ -127,22 +108,22 @@ export default function Testimonials() {
 
         .alhallaj-ticket-card .holographic {
           background-image:
-            linear-gradient(to bottom, rgba(246, 211, 122, 0.35), 90%, rgba(15, 9, 5, 0.55)),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.72), 90%, rgba(242, 226, 182, 0.85)),
             conic-gradient(
               at 60% 50%,
-              #5a3c16,
+              #fffdf7,
               #d4af37,
               #f6e29c,
-              #8c621e,
-              #c8962e,
+              #b89232,
+              #fffaf0,
               #ffe9a8,
-              #a97822,
+              #c8962e,
               #e2b84b,
-              #2a190c,
-              #b88728,
-              #7c5619,
+              #fffdf7,
+              #d4af37,
+              #b89232,
               #f2cf75,
-              #5a3c16
+              #fffdf7
             );
         }
 
@@ -152,14 +133,14 @@ export default function Testimonials() {
           inset: 0;
           border-radius: inherit;
           background:
-            radial-gradient(circle at 70% 20%, rgba(255, 224, 130, 0.55), transparent),
+            radial-gradient(circle at 70% 20%, rgba(255, 232, 150, 0.55), transparent),
             repeating-radial-gradient(
               circle at 30% 80%,
-              rgba(255, 248, 220, 0.35),
-              rgba(184, 134, 45, 0.45) 48px,
-              rgba(43, 27, 14, 0.6) 150px
+              rgba(255, 255, 255, 0.55),
+              rgba(212, 175, 55, 0.25) 48px,
+              rgba(246, 237, 214, 0.45) 150px
             );
-          mix-blend-mode: color-burn;
+          mix-blend-mode: multiply;
         }
 
         .alhallaj-ticket-card .holographic::after {
@@ -169,12 +150,12 @@ export default function Testimonials() {
           border-radius: inherit;
           background: linear-gradient(
             to bottom,
-            rgba(255, 215, 110, 0.25),
-            rgba(212, 175, 55, 0.45),
-            rgba(120, 82, 20, 0.35),
-            rgba(255, 215, 110, 0.25)
+            rgba(255, 245, 200, 0.35),
+            rgba(212, 175, 55, 0.3),
+            rgba(255, 255, 255, 0.35),
+            rgba(212, 175, 55, 0.3)
           );
-          mix-blend-mode: difference;
+          mix-blend-mode: screen;
 
           animation: alhallaj-bg-pos 3s ease-in-out infinite alternate;
           background-position: 0 0;
@@ -197,10 +178,9 @@ export default function Testimonials() {
           font-family: "Impact", sans-serif;
           font-size: 2.35rem;
           letter-spacing: 2px;
-          color: #fff3c4;
-          text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
-          -webkit-text-stroke: rgba(255, 226, 138, 0.65) 0.5px;
-          mix-blend-mode: difference;
+          color: #6e5214;
+          text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+          -webkit-text-stroke: rgba(212, 175, 55, 0.45) 0.5px;
         }
 
         .alhallaj-ticket-card .body {
@@ -208,7 +188,7 @@ export default function Testimonials() {
           margin: 0 1em;
           padding: 0.45em 0.5em;
           font-weight: 400;
-          color: #1a1007;
+          color: #5c4614;
           z-index: 1;
           text-align: center;
         }
@@ -223,7 +203,7 @@ export default function Testimonials() {
           margin-bottom: 0.65rem;
           text-align: center;
           border-radius: 999px 0;
-          color: #160d06;
+          color: #6e5214;
           font-weight: 500;
           font-size: 0.82rem;
         }
@@ -237,28 +217,28 @@ export default function Testimonials() {
           width: 0;
           height: 30px;
           box-shadow:
-            0px 0 0 1px #140c06,
-            5px 0 0 1px #140c06,
-            7px 0 0 1px #140c06,
-            11px 0 0 1px #140c06,
-            15px 0 0 1px #140c06,
-            16px 0 0 1px #140c06,
-            22px 0 0 1px #140c06,
-            27px 0 0 1px #140c06,
-            30px 0 0 1px #140c06,
-            35px 0 0 1px #140c06,
-            36px 0 0 1px #140c06,
-            39px 0 0 1px #140c06,
-            43px 0 0 1px #140c06,
-            47px 0 0 1px #140c06,
-            50px 0 0 1px #140c06,
-            55px 0 0 1px #140c06,
-            59px 0 0 1px #140c06,
-            60px 0 0 1px #140c06,
-            64px 0 0 1px #140c06,
-            69px 0 0 1px #140c06,
-            70px 0 0 1px #140c06,
-            74px 0 0 1px #140c06;
+            0px 0 0 1px #6e5214,
+            5px 0 0 1px #6e5214,
+            7px 0 0 1px #6e5214,
+            11px 0 0 1px #6e5214,
+            15px 0 0 1px #6e5214,
+            16px 0 0 1px #6e5214,
+            22px 0 0 1px #6e5214,
+            27px 0 0 1px #6e5214,
+            30px 0 0 1px #6e5214,
+            35px 0 0 1px #6e5214,
+            36px 0 0 1px #6e5214,
+            39px 0 0 1px #6e5214,
+            43px 0 0 1px #6e5214,
+            47px 0 0 1px #6e5214,
+            50px 0 0 1px #6e5214,
+            55px 0 0 1px #6e5214,
+            59px 0 0 1px #6e5214,
+            60px 0 0 1px #6e5214,
+            64px 0 0 1px #6e5214,
+            69px 0 0 1px #6e5214,
+            70px 0 0 1px #6e5214,
+            74px 0 0 1px #6e5214;
           transform: translateX(37px);
         }
 
@@ -268,9 +248,9 @@ export default function Testimonials() {
           right: 2px;
           rotate: 185deg;
           font-size: 1rem;
-          color: #ffe79e;
+          color: #b89232;
           line-height: 0.5;
-          opacity: 0.55;
+          opacity: 0.7;
         }
 
         .alhallaj-ticket-card .notes {
@@ -278,11 +258,12 @@ export default function Testimonials() {
           inset: 0;
           overflow: hidden;
           font-size: 4.2rem;
-          color: #f3d27a;
-          mix-blend-mode: color-burn;
+          color: #d4af37;
+          mix-blend-mode: multiply;
           transform: translateY(20%);
           z-index: 1;
           pointer-events: none;
+          opacity: 0.35;
         }
 
         .alhallaj-ticket-card .notes:nth-child(2) {
@@ -294,39 +275,36 @@ export default function Testimonials() {
         }
       `}</style>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/15 blur-3xl"
-      />
-
-      <div dir="ltr" className="relative mx-auto w-full max-w-6xl min-w-0">
-        <div className="flex flex-col justify-between gap-4 border-b border-gold/20 pb-6 lg:flex-row lg:items-end">
+      <div className="relative mx-auto w-full max-w-6xl min-w-0">
+        <div className="flex flex-col justify-between gap-4 border-b border-gold/25 pb-6 lg:flex-row lg:items-end">
           <div className="min-w-0">
             <div className="mb-2 flex items-center gap-2.5">
               <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
               <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-gradient sm:tracking-[0.3em]">
-                Testimonials
+                {t(tr.testimonials.eyebrow.en, tr.testimonials.eyebrow.ar)}
               </p>
-              <span className="h-px w-8 bg-gold/35 sm:w-10" />
+              <span className="h-px w-8 bg-gold/40 sm:w-10" />
             </div>
 
             <h2
               id="testimonials-heading"
-              className="font-serif font-bold font-soft text-2xl leading-tight text-white sm:text-4xl"
+              className="font-serif font-bold font-soft text-2xl leading-tight text-[#5c4614] sm:text-4xl"
             >
-              Words From <span className="italic text-gold-gradient">Our Guests</span>
+              {t(tr.testimonials.titlePrefix.en, tr.testimonials.titlePrefix.ar)}{" "}
+              <span className="italic text-gold-gradient">
+                {t(tr.testimonials.titleAccent.en, tr.testimonials.titleAccent.ar)}
+              </span>
             </h2>
           </div>
 
-          <p className="max-w-md text-xs leading-relaxed text-white/60 sm:text-sm">
-            Impressions from gatherings, celebrations, and sweet boxes shared
-            around the table.
+          <p className="max-w-md text-xs leading-relaxed text-[#7a5c17]/85 sm:text-sm">
+            {t(tr.testimonials.subtitle.en, tr.testimonials.subtitle.ar)}
           </p>
         </div>
 
         <div className="mt-9 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="flex min-w-0 justify-center py-2 lg:col-span-4">
-            <div className="alhallaj-ticket-card">
+            <div dir="ltr" className="alhallaj-ticket-card">
               <div className="notes" aria-hidden="true">
                 ✦✦✦✦✦
               </div>
@@ -345,20 +323,21 @@ export default function Testimonials() {
               </div>
 
               <div className="body">
-                <em className="block font-serif text-sm font-semibold not-italic text-[#231408]">
-                  Guest Appreciation Pass
+                <em className="block font-serif text-sm font-semibold not-italic text-[#5c4614]">
+                  {t(tr.testimonials.passTitle.en, tr.testimonials.passTitle.ar)}
                 </em>
-                <span className="mt-1.5 block text-xs font-medium text-[#2c1a0b]">
-                  5.0 ★ Rated Craft
+                <span className="mt-1.5 block text-xs font-medium text-[#7a5c17]">
+                  {t(tr.testimonials.passRating.en, tr.testimonials.passRating.ar)}
                 </span>
-                <span className="mt-1.5 block text-[11px] leading-snug text-[#231408]/85">
-                  Fresh Trays • Pure Nuts
+                <span className="mt-1.5 block text-[11px] leading-snug text-[#8a6a1f]">
+                  {t(tr.testimonials.passMeta.en, tr.testimonials.passMeta.ar)}
                 </span>
               </div>
 
               <div className="footer">
                 <div className="number">
-                  Pass <span className="bold">VIP-01</span>
+                  {t(tr.testimonials.passCodePrefix.en, tr.testimonials.passCodePrefix.ar)}{" "}
+                  <span className="bold">VIP-01</span>
                 </div>
                 <div className="barcode" />
               </div>
@@ -375,7 +354,7 @@ export default function Testimonials() {
                   <feSpecularLighting
                     in="noise"
                     result="specular"
-                    lightingColor="#fff4c2"
+                    lightingColor="#fff8dc"
                     specularExponent="25"
                     specularConstant="0.8"
                     surfaceScale="0.15"
@@ -395,36 +374,36 @@ export default function Testimonials() {
           </div>
 
           <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-3 lg:col-span-8">
-            {TESTIMONIALS.map((item, idx) => (
+            {testimonialsList.map((item, idx) => (
               <article
                 key={item.name}
-                className="group flex min-w-0 flex-col justify-between rounded-[1.5rem] border border-gold/30 bg-gradient-to-b from-[#2b1e13] to-[#130d08] p-5 shadow-xl shadow-black/40 transition-all duration-300 hover:-translate-y-1 hover:border-gold/70"
+                className="group flex min-w-0 flex-col justify-between rounded-[1.5rem] border border-gold/40 bg-white p-5 shadow-md shadow-gold/10 transition-all duration-300 hover:-translate-y-1 hover:border-gold"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-gold/50 bg-black/75 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-gold-gradient">
+                    <span className="rounded-full border border-gold/50 bg-[#fdfbf5] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-gold-gradient">
                       {item.rating}
                     </span>
-                    <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-white/50">
+                    <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-[#8a6a1f]">
                       {item.badge}
                     </span>
                   </div>
 
-                  <p className="mt-3.5 text-xs leading-relaxed text-white/75 sm:text-[13px]">
+                  <p className="mt-3.5 text-xs leading-relaxed text-[#6b5117] sm:text-[13px]">
                     “{item.quote}”
                   </p>
                 </div>
 
                 <div className="mt-5 flex items-center justify-between gap-2 border-t border-gold/20 pt-3">
                   <div className="min-w-0">
-                    <p className="truncate font-serif font-bold text-sm text-white">
+                    <p className="truncate font-serif font-bold text-sm text-[#5c4614]">
                       {item.name}
                     </p>
-                    <p className="truncate text-[11px] text-white/55">
+                    <p className="truncate text-[11px] text-[#8a6a1f]">
                       {item.role}
                     </p>
                   </div>
-                  <span className="shrink-0 font-serif text-xs font-bold text-gold/70">
+                  <span className="shrink-0 font-serif text-xs font-bold text-[#9b7826]">
                     0{idx + 1}
                   </span>
                 </div>
